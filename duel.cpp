@@ -1,7 +1,9 @@
 #include <cassert> //allows use of assert() for tests
 #include <iostream> //allows cout and endl
+#include <cstdlib> //rand() for sim shot
 
 using namespace std;
+const int AARON_HIT_DENOMINATOR = 3; //aaron hits 1 out of 3 times
 
 //bool for telling who is alive
 //checks every possible pair, if a pair is alive duel continues
@@ -24,4 +26,24 @@ void test_at_least_two_alive() {
   assert(!at_least_two_alive(false, false, false));
   //only gets here if every assertion passes
   cout << "All 8 cases passed" << endl;
+}
+
+//Strategy 1: AAron aims at the most accurate opponent still alive. The & lets function change original alive flags on a hit
+void Aaron_shoots1(bool& B_alive, bool& C_alive) {
+  //no opponents left, nobody to shoot at
+  if (!B_alive && !C_alive) {
+      return;
+  }
+
+  //remainder can be a 0,1,2.Count 0 as hit
+  bool hit = (rand() % AARON_HIT_DENOMINATOR == 0);
+
+  if (hit) {
+      if (C_alive) {
+          C_alive = false; //charlie first choide
+      } else {
+          B_alive = false; //bob only opponent left
+      }
+  }
+  //on a miss, both alive flags keep current values
 }
