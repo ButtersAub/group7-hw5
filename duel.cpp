@@ -47,3 +47,30 @@ void Aaron_shoots1(bool& B_alive, bool& C_alive) {
   }
   //on a miss, both alive flags keep current values
 }
+
+void test_Aaron_shoots1() {
+  cout << "Unit Testing 2: Aaron_shoots1()" << endl;
+  //Case1: both opp. are alive, Aaron aims at Charlie
+  cout << "Case 1: Bob alive, Charlie alive" << endl;
+  bool B_alive = true;
+  bool C_alive = true;
+  Aaron_shoots1(B_alive, C_alive);
+  assert(B_alive); //Bob must survive because Aaron is aiming at Charlie
+  cout << (C_alive ? "Aaron misses." : "Charlie is out.") << endl;
+
+  //Case2: Charlie is left
+  cout << "Case 2: Bob out, Charlie alive" << endl;
+  B_alive = false;
+  C_alive = true;
+  Aaron_shoots1(B_alive, C_alive);
+  assert(!B_alive); //Bob must stay out
+  cout << (C_alive ? "Aaron misses." : "Charlie is out.") << endl;
+
+  //Case3: Bob only opponent left.
+  cout << "Case 3: Bob alive, Charlie out" << endl;
+  B_alive = true;
+  C_alive = false;
+  Aaron_shoots1(B_alive, C_alive);
+  assert(!C_alive); //charlie must stay out
+  cout << (B_alive ? "Aaron misses." : "Bob is out.") << endl;
+}
