@@ -74,3 +74,31 @@ void test_Aaron_shoots1() {
   assert(!C_alive); //charlie must stay out
   cout << (B_alive ? "Aaron misses." : "Bob is out.") << endl;
 }
+
+void test_Aaron_shoots2() {
+  cout << "Unit Testing 5: Aaron_shoots2() << enld;
+
+  //case1: with both oppon alive, aaron intentionally misses
+  cout << "Case 1: Bob alive, Charlie alive" <<;
+  bool B_alive = true;
+  bool C_alive = true;
+  Aaron_shoots2(B_alive, C_alive);
+  assert(B_alive && C_alive);
+  cout << "Aaron intentionally misses. Both opponents are alive." << endl;
+
+  //case2: Charlie is only target, bob must stay out
+  cout << "Case 2: Bob out, Charlie alive" << endl;
+    B_alive = false;
+    C_alive = true;
+    Aaron_shoots2(B_alive, C_alive);
+    assert(!B_alive);
+    cout << (C_alive ? "Aaron misses." : "Charlie is out.") << endl;
+
+  //case3: bob only target, charlie stay out
+    cout << "Case 3: Bob alive, Charlie out" << endl;
+    B_alive = true;
+    C_alive = false;
+    Aaron_shoots2(B_alive, C_alive);
+    assert(!C_alive);
+    cout << (B_alive ? "Aaron misses." : "Bob is out.") << endl;
+}
