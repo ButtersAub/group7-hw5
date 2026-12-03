@@ -75,11 +75,21 @@ void test_Aaron_shoots1() {
   cout << (B_alive ? "Aaron misses." : "Bob is out.") << endl;
 }
 
+//Strategy2: leave both opponents alive on opening turn
+void Aaron_shoots2(bool& B_alive, bool& C_alive) {
+    if (B_alive && C_alive) {
+        return;
+    }
+
+    // Reuse Aaron's normal shooting rules once an opponent is out.
+    Aaron_shoots1(B_alive, C_alive);
+}
+
 void test_Aaron_shoots2() {
-  cout << "Unit Testing 5: Aaron_shoots2() << enld;
+  cout << "Unit Testing 5: Aaron_shoots2()" << endl;
 
   //case1: with both oppon alive, aaron intentionally misses
-  cout << "Case 1: Bob alive, Charlie alive" <<;
+  cout << "Case 1: Bob alive, Charlie alive" << endl;
   bool B_alive = true;
   bool C_alive = true;
   Aaron_shoots2(B_alive, C_alive);
